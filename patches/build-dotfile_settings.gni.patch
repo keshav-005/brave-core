@@ -1,9 +1,9 @@
 diff --git a/build/dotfile_settings.gni b/build/dotfile_settings.gni
-index 928b3215b71cbf1b36ba182e3f38ef02fe9d1da0..ef404ebcd7e97c4290b12fddd0ed5279e64f0976 100644
+index 3fe9a31a9e624daba904dbee33919832939f49c2..4ed886875cd6f2082e19cad09b9bea094b0e4855 100644
 --- a/build/dotfile_settings.gni
 +++ b/build/dotfile_settings.gni
-@@ -39,3 +39,4 @@ build_dotfile_settings = {
-     "//build/util/branding.gni",
+@@ -63,3 +63,4 @@ build_dotfile_settings = {
+     "//build/modules/unified/unified.gni",
    ]
  }
 +import("//brave/build/dotfile_settings.gni") build_dotfile_settings.exec_script_allowlist += brave_exec_script_allowlist

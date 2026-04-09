@@ -1,17 +1,17 @@
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
-index e86bd35d0057f6818b0771c840c2db74e911ce8d..9ad8c5080a1dbb97d68725d552501100c51eec6d 100644
+index 334ad839200c18a197590dc6cfec5985460b538c..c1b96c2f596afe6bfe20f315a54c74a61a1813b0 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
-@@ -663,7 +663,7 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
-                             getEdgeToEdgeSupplier(),
-                             assertNonNull(mRootUiCoordinator.getBottomSheetController()));
+@@ -675,7 +675,7 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
+                             assertNonNull(mRootUiCoordinator.getBottomSheetController()),
+                             mRootUiCoordinator::getBottomSheetControlsLayer);
              SnackbarManager snackbarManager =
 -                    new SnackbarManager(
 +                    new org.chromium.chrome.browser.ui.messages.snackbar.BraveSnackbarManager(
                              this,
                              mBottomContainer,
                              getWindowAndroid(),
-@@ -3078,6 +3078,7 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
+@@ -3120,6 +3120,7 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
       */
      public void onExitVr() {}
  
