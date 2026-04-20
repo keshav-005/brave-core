@@ -43,8 +43,8 @@ class RedeemPaymentTokens final {
   static UrlResponseResult<void> HandleRedeemPaymentTokensUrlResponse(
       const mojom::UrlResponseInfo& mojom_url_response);
 
-  void SuccessfullyRedeemed(const PaymentTokenList& payment_tokens);
   void FailedToRedeem(bool should_retry);
+  void SuccessfullyRedeemed(const PaymentTokenList& payment_tokens);
 
   void ScheduleNextRedemption();
 
