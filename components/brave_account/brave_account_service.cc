@@ -25,7 +25,7 @@
 #include "brave/components/brave_account/endpoints/error_body.h"
 #include "brave/components/brave_account/endpoints/verify_delete.h"
 #include "brave/components/brave_account/pref_names.h"
-#include "components/os_crypt/sync/os_crypt.h"
+#include "brave/components/os_crypt/sync/os_crypt.h"
 #include "components/prefs/pref_service.h"
 #include "net/http/http_request_headers.h"
 #include "net/http/http_status_code.h"
