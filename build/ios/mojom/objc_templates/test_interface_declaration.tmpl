@@ -13,6 +13,9 @@ NS_SWIFT_NAME({{class_prefix}}.Test{{interface.name}})
 {%-   endfor -%}
 {%-   if method.response_parameters -%}
 {%-   if method.parameters -%},{{" "}}{%- endif -%}
+{%-   if method|is_result_method -%}
+void (^completion)({{method|result_success_kind|objc_wrapper_type}} _Nullable success, {{method|result_failure_kind|objc_wrapper_type}} _Nullable failure)
+{%-   else -%}
 void (^completion)(
 {%- for param in method.response_parameters -%}
 {%-   set nullable = param.kind|objc_argument_modifiers(inside_callback=True) -%}
@@ -21,6 +24,7 @@ void (^completion)(
 {%- if not loop.last -%},{{" "}}{%- endif -%}
 {%- endfor -%}
 )
+{%-   endif -%}
 {%- endif -%}
 );
 {%- endfor %}

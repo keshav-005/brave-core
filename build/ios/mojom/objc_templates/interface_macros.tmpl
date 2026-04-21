@@ -13,6 +13,9 @@
 {%- if method.parameters -%}
 {{" "}}completion:
 {%- endif -%}
+{%- if method|is_result_method -%}
+(void (^)({{method|result_success_kind|objc_wrapper_type}} _Nullable success, {{method|result_failure_kind|objc_wrapper_type}} _Nullable failure))completion
+{%- else -%}
 (void (^)(
 {%- for param in method.response_parameters -%}
 {%-   set nullable = param.kind|objc_argument_modifiers(inside_callback=True) -%}
@@ -21,6 +24,7 @@
 {%- if not loop.last -%},{{" "}}{%- endif -%}
 {%- endfor -%}
 ))completion
+{%- endif -%}
 {%- endif -%}
 {%- if method.parameters or method.response_parameters -%}
 {%- set swift_name = "initialize" if name == "init" else name -%}

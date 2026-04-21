@@ -461,8 +461,32 @@ class Generator(generator.Generator):
             "under_to_lower_camel": UnderToLowerCamel,
             "interface_remote_sets": self._GetInterfaceRemoteSets,
             "objc_import_module_name": self._GetObjCImportModuleName,
+            "is_result_method": self._IsResultMethod,
+            "result_success_kind": self._ResultSuccessKind,
+            "result_failure_kind": self._ResultFailureKind,
+            "cpp_result_callback_type": self._CppResultCallbackType,
+            "cpp_to_objc_arm": self._CppToObjCArm,
         }
         return objc_filters
+
+    def _IsResultMethod(self, method):
+        return method.result_response is not None
+
+    def _ResultSuccessKind(self, method):
+        return method.result_response.success_kind
+
+    def _ResultFailureKind(self, method):
+        return method.result_response.failure_kind
+
+    def _CppResultCallbackType(self, method):
+        success = MojoTypemapForKind(method.result_response.success_kind,
+                                     False).ExpectedCppType()
+        failure = MojoTypemapForKind(method.result_response.failure_kind,
+                                     False).ExpectedCppType()
+        return "base::expected<%s, %s>" % (success, failure)
+
+    def _CppToObjCArm(self, kind, accessor):
+        return MojoTypemapForKind(kind, False).CppToObjC(accessor)
 
     def _GetObjCImportModuleName(self, module):
         return os.path.basename(module.path)

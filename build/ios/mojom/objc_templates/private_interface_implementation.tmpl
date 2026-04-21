@@ -12,6 +12,9 @@
 {%- endfor -%}
 {%- if method.response_parameters -%}
 {%- if method.parameters %} completion:{% endif -%}
+{%- if method|is_result_method -%}
+(void (^)({{method|result_success_kind|objc_wrapper_type}} _Nullable success, {{method|result_failure_kind|objc_wrapper_type}} _Nullable failure))completion
+{%- else -%}
 (void (^)(
 {%- for param in method.response_parameters -%}
 {%-   set nullable = param.kind|objc_argument_modifiers(inside_callback=True) -%}
@@ -20,8 +23,18 @@
 {%- if not loop.last -%},{{" "}}{%- endif -%}
 {%- endfor -%}
 ))completion
+{%- endif -%}
 {%- endif %} {
 {%- if method.response_parameters %}
+{%-   if method|is_result_method %}
+  auto callback = ^({{method|cpp_result_callback_type}} result) {
+    if (result.has_value()) {
+      completion({{method|result_success_kind|cpp_to_objc_arm("result.value()")}}, nil);
+    } else {
+      completion(nil, {{method|result_failure_kind|cpp_to_objc_arm("result.error()")}});
+    }
+  };
+{%-   else %}
   auto callback = ^(
 {%- for param in method.response_parameters -%}
 {{param.kind|expected_cpp_param_type}} {{param.name}}_arg
@@ -35,6 +48,7 @@
 {%- endfor -%}
     );
   };
+{%-   endif %}
 {%- endif %}
   web::GetUIThreadTaskRunner({})->PostTask(FROM_HERE, base::BindOnce(^{
     self->_wrappedValue->{{method.name}}(
