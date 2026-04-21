@@ -765,6 +765,8 @@ void BraveBrowserView::AddedToWidget() {
 
   UpdateWebViewRoundedCorners();
 
+  int vertical_tabs_insertion_index = -1;
+
   if (auto* controller = browser()->GetFeatures().focus_mode_controller()) {
     top_container_background_view_ =
         AddChildView(std::make_unique<TopContainerBackground>());
@@ -779,6 +781,8 @@ void BraveBrowserView::AddedToWidget() {
     // other views.
     ReorderChildView(horizontal_tab_strip_region_view_, -1);
     ReorderChildView(top_container(), -1);
+
+    vertical_tabs_insertion_index = children().size() - 3;
 
     // TODO: Do we need to call EnsureFindBarHostViewIsLastChild?
 
@@ -803,9 +807,10 @@ void BraveBrowserView::AddedToWidget() {
 
   if (vertical_tab_strip_host_view_) {
     if (base::FeatureList::IsEnabled(tabs::kBraveVerticalTabStripEmbedded)) {
-      vertical_tab_strip_widget_delegate_view_ = AddChildView(
+      vertical_tab_strip_widget_delegate_view_ = AddChildViewAt(
           VerticalTabStripWidgetDelegateView::CreateEmbeddedInBrowserView(
-              this, vertical_tab_strip_host_view_));
+              this, vertical_tab_strip_host_view_),
+          vertical_tabs_insertion_index);
       EnsureFindBarHostViewIsLastChild();
     } else {
       vertical_tab_strip_widget_ = VerticalTabStripWidgetDelegateView::Create(
