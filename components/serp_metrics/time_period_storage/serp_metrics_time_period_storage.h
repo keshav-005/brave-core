@@ -6,18 +6,18 @@
 #ifndef BRAVE_COMPONENTS_SERP_METRICS_TIME_PERIOD_STORAGE_SERP_METRICS_TIME_PERIOD_STORAGE_H_
 #define BRAVE_COMPONENTS_SERP_METRICS_TIME_PERIOD_STORAGE_SERP_METRICS_TIME_PERIOD_STORAGE_H_
 
-#include <list>
 #include <memory>
 
+#include "base/containers/circular_deque.h"
 #include "base/time/time.h"
 
 namespace serp_metrics {
 
 class SerpMetricsTimePeriodStore;
 
-// Allows to track a sum of some values added from time to time via `AddDelta`
+// Allows to track a sum of some values added from time to time via `AddCount`
 // over the last predefined time period.
-class SerpMetricsTimePeriodStorage {
+class SerpMetricsTimePeriodStorage final {
  public:
   SerpMetricsTimePeriodStorage(
       std::unique_ptr<SerpMetricsTimePeriodStore> store,
@@ -29,10 +29,10 @@ class SerpMetricsTimePeriodStorage {
 
   ~SerpMetricsTimePeriodStorage();
 
-  void AddDelta(uint64_t delta);
-  uint64_t GetPeriodSumInTimeRange(const base::Time& start_time,
-                                   const base::Time& end_time) const;
-  uint64_t GetPeriodSum() const;
+  void AddCount(uint64_t count);
+  uint64_t GetCountForTimeRange(const base::Time& start_time,
+                                const base::Time& end_time) const;
+  uint64_t GetCount() const;
 
   void Clear();
 
@@ -41,14 +41,14 @@ class SerpMetricsTimePeriodStorage {
     base::Time day;
     uint64_t value = 0ULL;
   };
-  void FilterToPeriod();
+  void FillToToday();
   void Load();
   void Save();
 
   std::unique_ptr<SerpMetricsTimePeriodStore> store_;
   size_t period_days_;
 
-  std::list<DailyValue> daily_values_;
+  base::circular_deque<DailyValue> daily_values_;
 };
 
 }  // namespace serp_metrics

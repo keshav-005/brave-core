@@ -6,7 +6,10 @@
 #ifndef BRAVE_COMPONENTS_SERP_METRICS_TIME_PERIOD_STORAGE_SERP_METRICS_PREF_TIME_PERIOD_STORE_H_
 #define BRAVE_COMPONENTS_SERP_METRICS_TIME_PERIOD_STORAGE_SERP_METRICS_PREF_TIME_PERIOD_STORE_H_
 
-#include "base/memory/raw_ptr.h"
+#include <string>
+#include <string_view>
+
+#include "base/memory/raw_ref.h"
 #include "brave/components/serp_metrics/time_period_storage/serp_metrics_time_period_store.h"
 
 class PrefService;
@@ -17,24 +20,20 @@ class ListValue;
 
 namespace serp_metrics {
 
-// Implementation of `SerpMetricsTimePeriodStore` that uses `PrefService` for
-// storage. Supports both direct list prefs and dictionary-based list prefs.
-class SerpMetricsPrefTimePeriodStore : public SerpMetricsTimePeriodStore {
+// Implementation of `SerpMetricsTimePeriodStore` that persists values inside a
+// dictionary pref keyed by `pref_key`.
+class SerpMetricsPrefTimePeriodStore final : public SerpMetricsTimePeriodStore {
  public:
-  // Constructor for direct list pref store.
-  SerpMetricsPrefTimePeriodStore(PrefService* prefs, const char* pref_name);
-
-  // Constructor for dictionary-based list pref store.
-  SerpMetricsPrefTimePeriodStore(PrefService* prefs,
-                                 const char* pref_name,
-                                 const char* dict_key);
-
-  ~SerpMetricsPrefTimePeriodStore() override;
+  SerpMetricsPrefTimePeriodStore(PrefService& prefs,
+                                 std::string_view pref_name,
+                                 std::string_view pref_key);
 
   SerpMetricsPrefTimePeriodStore(const SerpMetricsPrefTimePeriodStore&) =
       delete;
   SerpMetricsPrefTimePeriodStore& operator=(
       const SerpMetricsPrefTimePeriodStore&) = delete;
+
+  ~SerpMetricsPrefTimePeriodStore() override;
 
   // SerpMetricsTimePeriodStore:
   const base::ListValue* Get() override;
@@ -42,9 +41,9 @@ class SerpMetricsPrefTimePeriodStore : public SerpMetricsTimePeriodStore {
   void Clear() override;
 
  private:
-  const raw_ptr<PrefService> prefs_;
-  const char* pref_name_ = nullptr;
-  const char* dict_key_ = nullptr;
+  const raw_ref<PrefService> prefs_;
+  const std::string pref_name_;
+  const std::string pref_key_;
 };
 
 }  // namespace serp_metrics
