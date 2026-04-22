@@ -7,6 +7,7 @@
 
 #include <utility>
 
+#include "base/barrier_callback.h"
 #include "base/base64.h"
 #include "base/check.h"
 #include "base/check_deref.h"
@@ -117,9 +118,14 @@ BraveAccountService::BraveAccountService(
       url_loader_factory_(std::move(url_loader_factory)) {
   CHECK(pref_service_);
   CHECK(url_loader_factory_);
-  CHECK_DEREF(os_crypt_async)
-      .GetInstance(base::BindOnce(&BraveAccountService::OnEncryptorReady,
-                                  weak_factory_.GetWeakPtr()));
+
+  // Request two `Encryptor` instances — one for each of the encrypt/decrypt
+  // closures — so each closure can own its `Encryptor` outright.
+  auto barrier = base::BarrierCallback<os_crypt_async::Encryptor>(
+      2, base::BindOnce(&BraveAccountService::OnEncryptorsReady,
+                        weak_factory_.GetWeakPtr()));
+  CHECK_DEREF(os_crypt_async).GetInstance(barrier);
+  CHECK_DEREF(os_crypt_async).GetInstance(barrier);
 }
 
 BraveAccountService::~BraveAccountService() = default;
@@ -859,28 +865,28 @@ std::string BraveAccountService::Decrypt(const std::string& base64) const {
   return plain_text;
 }
 
-void BraveAccountService::OnEncryptorReady(
-    os_crypt_async::Encryptor encryptor) {
-  encryptor_.emplace(std::move(encryptor));
+void BraveAccountService::OnEncryptorsReady(
+    std::vector<os_crypt_async::Encryptor> encryptors) {
+  CHECK_EQ(encryptors.size(), 2u);
 
   FinishInitialization(
       base::BindRepeating(
-          [](const os_crypt_async::Encryptor* e, const std::string& plaintext,
-             std::string* ciphertext) {
-            return e->EncryptString(plaintext, ciphertext);
+          [](const os_crypt_async::Encryptor& encryptor,
+             const std::string& plaintext, std::string* ciphertext) {
+            return encryptor.EncryptString(plaintext, ciphertext);
           },
-          base::Unretained(&*encryptor_)),
+          base::OwnedRef(std::move(encryptors[0]))),
       base::BindRepeating(
-          [](const os_crypt_async::Encryptor* e, const std::string& ciphertext,
-             std::string* plaintext) {
-            return e->DecryptString(ciphertext, plaintext);
+          [](const os_crypt_async::Encryptor& encryptor,
+             const std::string& ciphertext, std::string* plaintext) {
+            return encryptor.DecryptString(ciphertext, plaintext);
           },
-          base::Unretained(&*encryptor_)));
+          base::OwnedRef(std::move(encryptors[1]))));
 
   for (auto& pending_receiver : pending_receivers_) {
     authentication_receivers_.Add(this, std::move(pending_receiver));
   }
-  pending_receivers_.clear();
+  decltype(pending_receivers_)().swap(pending_receivers_);
 }
 
 void BraveAccountService::FinishInitialization(

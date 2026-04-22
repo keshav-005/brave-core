@@ -155,7 +155,7 @@ class BraveAccountService : public KeyedService, public mojom::Authentication {
 
   std::string GetCachedServiceToken(const std::string& service_name) const;
 
-  void OnEncryptorReady(os_crypt_async::Encryptor encryptor);
+  void OnEncryptorsReady(std::vector<os_crypt_async::Encryptor> encryptors);
 
   void FinishInitialization(OSCryptCallback encrypt_callback,
                             OSCryptCallback decrypt_callback);
@@ -166,7 +166,6 @@ class BraveAccountService : public KeyedService, public mojom::Authentication {
 
   const raw_ptr<PrefService> pref_service_;
   scoped_refptr<network::SharedURLLoaderFactory> url_loader_factory_;
-  std::optional<os_crypt_async::Encryptor> encryptor_;
   OSCryptCallback encrypt_callback_;
   OSCryptCallback decrypt_callback_;
   std::vector<mojo::PendingReceiver<mojom::Authentication>> pending_receivers_;
