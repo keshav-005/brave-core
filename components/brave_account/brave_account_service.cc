@@ -882,11 +882,6 @@ void BraveAccountService::OnEncryptorsReady(
             return encryptor.DecryptString(ciphertext, plaintext);
           },
           base::OwnedRef(std::move(encryptors[1]))));
-
-  for (auto& pending_receiver : pending_receivers_) {
-    authentication_receivers_.Add(this, std::move(pending_receiver));
-  }
-  decltype(pending_receivers_)().swap(pending_receivers_);
 }
 
 void BraveAccountService::FinishInitialization(
@@ -913,6 +908,11 @@ void BraveAccountService::FinishInitialization(
       prefs::kBraveAccountEmailAddress, pref_service_,
       base::BindRepeating(&BraveAccountService::OnEmailAddressChanged,
                           base::Unretained(this)));
+
+  for (auto& pending_receiver : pending_receivers_) {
+    authentication_receivers_.Add(this, std::move(pending_receiver));
+  }
+  decltype(pending_receivers_)().swap(pending_receivers_);
 }
 
 }  // namespace brave_account
