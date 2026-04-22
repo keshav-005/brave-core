@@ -13,3 +13,11 @@
 // V1: empty — upstream's SidePanel is excluded from the build.
 // brave/browser/ui/views/side_panel/side_panel.cc provides the replacement.
 #endif
+
+#if BUILDFLAG(ENABLE_SIDEBAR_V2)
+void SidePanel::SetResizeArea(std::unique_ptr<views::View> resize_area) {
+  CHECK(resize_area);
+  auto old_resize_area = RemoveChildViewT(resize_area_);
+  resize_area_ = AddChildViewAt(std::move(resize_area), 0);
+}
+#endif

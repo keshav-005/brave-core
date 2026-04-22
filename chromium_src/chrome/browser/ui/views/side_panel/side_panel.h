@@ -6,13 +6,24 @@
 #ifndef BRAVE_CHROMIUM_SRC_CHROME_BROWSER_UI_VIEWS_SIDE_PANEL_SIDE_PANEL_H_
 #define BRAVE_CHROMIUM_SRC_CHROME_BROWSER_UI_VIEWS_SIDE_PANEL_SIDE_PANEL_H_
 
+#include <memory>
+
 #include "brave/browser/ui/sidebar/buildflags/buildflags.h"
 
 #if BUILDFLAG(ENABLE_SIDEBAR_V2)
 // V2: use upstream's SidePanel class directly.
 // Angle brackets are required here to resolve to the upstream file rather than
 // this chromium_src override (which would cause infinite recursion).
+
+// Need to replace resize area to customzie its position.
+#define GetContentParentView(...)    \
+  GetContentParentView(__VA_ARGS__); \
+  void SetResizeArea(std::unique_ptr<views::View> resize_area)
+
 #include <chrome/browser/ui/views/side_panel/side_panel.h>  // IWYU pragma: export
+
+#undef GetContentParentView
+
 #else
 // V1: use Brave's custom SidePanel replacement, which also prevents
 // `chrome/browser/ui/views/side_panel/side_panel.cc` from being built.
