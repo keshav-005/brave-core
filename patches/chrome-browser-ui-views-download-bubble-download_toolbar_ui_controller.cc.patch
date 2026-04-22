@@ -1,0 +1,21 @@
+diff --git a/chrome/browser/ui/views/download/bubble/download_toolbar_ui_controller.cc b/chrome/browser/ui/views/download/bubble/download_toolbar_ui_controller.cc
+index ef563301288ccdab5621c48c09b690e8f3696078..8bdff09b8d7e48246629d1888945e26cb976e6a7 100644
+--- a/chrome/browser/ui/views/download/bubble/download_toolbar_ui_controller.cc
++++ b/chrome/browser/ui/views/download/bubble/download_toolbar_ui_controller.cc
+@@ -645,7 +645,7 @@ bool DownloadToolbarUIController::IsShowingDetails() const {
+          bubble_delegate_->GetWidget()->IsVisible();
+ }
+ 
+-void DownloadToolbarUIController::UpdateIcon() {
++void DownloadToolbarUIController::UpdateIcon_ChromiumImpl() {
+   auto* button = GetDownloadsButton(browser_view_);
+   if (!button) {
+     return;
+@@ -686,6 +686,7 @@ void DownloadToolbarUIController::UpdateIcon() {
+   }
+   action_item_->SetProperty(kActionItemUnderlineIndicatorKey, is_icon_active);
+ 
++  icon_color = GetIconColor(state_, active_, browser_view_->GetColorProvider());
+   action_item_->SetImage(ui::ImageModel::FromVectorIcon(*new_icon, icon_color));
+ 
+   // Update the toolbar button's tooltip.

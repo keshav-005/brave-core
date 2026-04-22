@@ -1,0 +1,13 @@
+diff --git a/chrome/browser/ui/views/download/bubble/download_toolbar_ui_controller.h b/chrome/browser/ui/views/download/bubble/download_toolbar_ui_controller.h
+index a289bf8c23124c3ef88c54628e047fa5f308bda2..2d0cd3948c1c27bd6a7e248593f47bb0bbc5bd4c 100644
+--- a/chrome/browser/ui/views/download/bubble/download_toolbar_ui_controller.h
++++ b/chrome/browser/ui/views/download/bubble/download_toolbar_ui_controller.h
+@@ -87,6 +87,8 @@ class DownloadToolbarUIController
+   IconState GetIconState() const override;
+ 
+   void UpdateIcon();
++  void UpdateIcon_ChromiumImpl();
++  bool HasInsecureDownloads();
+ 
+   // DownloadBubbleNavigationHandler:
+   void OpenPrimaryDialog() override;
