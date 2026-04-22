@@ -205,16 +205,36 @@ void OpenWorkspaceDialog::OnDeleteClicked() {
   }
   auto* service =
       BraveWorkspaceServiceFactory::GetForProfile(browser_->profile());
-  if (service) {
-    service->DeleteWorkspace(workspaces_[selected_index_].name);
-    workspaces_.erase(workspaces_.begin() + selected_index_);
-    selected_index_ = -1;
-    if (delete_button_) {
-      delete_button_->SetEnabled(false);
-    }
-    BuildWorkspaceList();
-    DialogModelChanged();
+  if (!service) {
+    return;
   }
+
+  // Disable immediately to prevent double-clicks while I/O is in flight.
+  if (delete_button_) {
+    delete_button_->SetEnabled(false);
+  }
+
+  int index = selected_index_;
+  std::string name = workspaces_[index].name;
+  base::ThreadPool::PostTaskAndReplyWithResult(
+      FROM_HERE,
+      {base::MayBlock(), base::TaskPriority::USER_VISIBLE,
+       base::TaskShutdownBehavior::SKIP_ON_SHUTDOWN},
+      base::BindOnce(&BraveWorkspaceService::DeleteWorkspace,
+                     base::Unretained(service), std::move(name)),
+      base::BindOnce(&OpenWorkspaceDialog::OnDeleteCompleted,
+                     weak_factory_.GetWeakPtr(), index));
+}
+
+void OpenWorkspaceDialog::OnDeleteCompleted(int index, bool success) {
+  if (!success || index < 0 ||
+      index >= static_cast<int>(workspaces_.size())) {
+    return;
+  }
+  workspaces_.erase(workspaces_.begin() + index);
+  selected_index_ = -1;
+  BuildWorkspaceList();
+  DialogModelChanged();
 }
 
 BEGIN_METADATA(OpenWorkspaceDialog)

@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/memory/raw_ptr.h"
+#include "base/memory/weak_ptr.h"
 #include "brave/browser/workspace/brave_workspace.h"
 #include "ui/views/window/dialog_delegate.h"
 
@@ -45,6 +46,7 @@ class OpenWorkspaceDialog : public views::DialogDelegateView {
   void OnWorkspaceSelected(int index);
   void OnAccept();
   void OnDeleteClicked();
+  void OnDeleteCompleted(int index, bool success);
 
   raw_ptr<Browser> browser_;
   std::vector<WorkspaceInfo> workspaces_;
@@ -56,6 +58,8 @@ class OpenWorkspaceDialog : public views::DialogDelegateView {
 
   // Tracks the currently highlighted row view.
   raw_ptr<views::View> selected_row_ = nullptr;
+
+  base::WeakPtrFactory<OpenWorkspaceDialog> weak_factory_{this};
 };
 
 #endif  // BRAVE_BROWSER_UI_VIEWS_WORKSPACE_OPEN_WORKSPACE_DIALOG_H_
