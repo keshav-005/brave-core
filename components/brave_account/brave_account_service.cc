@@ -113,10 +113,10 @@ BraveAccountService::BraveAccountService(
     PrefService* pref_service,
     scoped_refptr<network::SharedURLLoaderFactory> url_loader_factory,
     os_crypt_async::OSCryptAsync* os_crypt_async)
-    : BraveAccountService(pref_service,
-                          std::move(url_loader_factory),
-                          OSCryptCallback(),
-                          OSCryptCallback()) {
+    : pref_service_(pref_service),
+      url_loader_factory_(std::move(url_loader_factory)) {
+  CHECK(pref_service_);
+  CHECK(url_loader_factory_);
   CHECK_DEREF(os_crypt_async)
       .GetInstance(base::BindOnce(&BraveAccountService::OnEncryptorReady,
                                   weak_factory_.GetWeakPtr()));
@@ -127,8 +127,7 @@ BraveAccountService::~BraveAccountService() = default;
 void BraveAccountService::BindInterface(
     mojo::PendingReceiver<mojom::Authentication> pending_receiver) {
   if (!encrypt_callback_) {
-    pending_receivers_.push_back(std::move(pending_receiver));
-    return;
+    return pending_receivers_.push_back(std::move(pending_receiver));
   }
   authentication_receivers_.Add(this, std::move(pending_receiver));
 }
@@ -139,33 +138,11 @@ BraveAccountService::BraveAccountService(
     OSCryptCallback encrypt_callback,
     OSCryptCallback decrypt_callback)
     : pref_service_(pref_service),
-      url_loader_factory_(std::move(url_loader_factory)),
-      encrypt_callback_(std::move(encrypt_callback)),
-      decrypt_callback_(std::move(decrypt_callback)) {
+      url_loader_factory_(std::move(url_loader_factory)) {
   CHECK(pref_service_);
   CHECK(url_loader_factory_);
-
-  pref_verification_token_.Init(
-      prefs::kBraveAccountVerificationToken, pref_service,
-      base::BindRepeating(&BraveAccountService::OnVerificationTokenChanged,
-                          base::Unretained(this)));
-
-  pref_authentication_token_.Init(
-      prefs::kBraveAccountAuthenticationToken, pref_service,
-      base::BindRepeating(&BraveAccountService::OnAuthenticationTokenChanged,
-                          base::Unretained(this)));
-
-  pref_email_address_.Init(
-      prefs::kBraveAccountEmailAddress, pref_service,
-      base::BindRepeating(&BraveAccountService::OnEmailAddressChanged,
-                          base::Unretained(this)));
-
-  // In the production path the initial state check is deferred to
-  // `OnEncryptorReady` since decrypting the persisted auth token requires the
-  // async encryptor. Tests supply callbacks synchronously here.
-  if (encrypt_callback_ && decrypt_callback_) {
-    OnAuthenticationTokenChanged();
-  }
+  FinishInitialization(std::move(encrypt_callback),
+                       std::move(decrypt_callback));
 }
 
 void BraveAccountService::AddObserver(
@@ -848,7 +825,9 @@ std::string BraveAccountService::GetCachedServiceToken(
 }
 
 std::string BraveAccountService::Encrypt(const std::string& plain_text) const {
-  if (plain_text.empty() || !encrypt_callback_) {
+  CHECK(encrypt_callback_);
+
+  if (plain_text.empty()) {
     return std::string();
   }
 
@@ -861,7 +840,9 @@ std::string BraveAccountService::Encrypt(const std::string& plain_text) const {
 }
 
 std::string BraveAccountService::Decrypt(const std::string& base64) const {
-  if (base64.empty() || !decrypt_callback_) {
+  CHECK(decrypt_callback_);
+
+  if (base64.empty()) {
     return std::string();
   }
 
@@ -881,25 +862,51 @@ std::string BraveAccountService::Decrypt(const std::string& base64) const {
 void BraveAccountService::OnEncryptorReady(
     os_crypt_async::Encryptor encryptor) {
   encryptor_.emplace(std::move(encryptor));
-  encrypt_callback_ = base::BindRepeating(
-      [](const os_crypt_async::Encryptor& e, const std::string& plaintext,
-         std::string* ciphertext) {
-        return e.EncryptString(plaintext, ciphertext);
-      },
-      std::cref(*encryptor_));
-  decrypt_callback_ = base::BindRepeating(
-      [](const os_crypt_async::Encryptor& e, const std::string& ciphertext,
-         std::string* plaintext) {
-        return e.DecryptString(ciphertext, plaintext);
-      },
-      std::cref(*encryptor_));
+
+  FinishInitialization(
+      base::BindRepeating(
+          [](const os_crypt_async::Encryptor* e, const std::string& plaintext,
+             std::string* ciphertext) {
+            return e->EncryptString(plaintext, ciphertext);
+          },
+          base::Unretained(&*encryptor_)),
+      base::BindRepeating(
+          [](const os_crypt_async::Encryptor* e, const std::string& ciphertext,
+             std::string* plaintext) {
+            return e->DecryptString(ciphertext, plaintext);
+          },
+          base::Unretained(&*encryptor_)));
 
   for (auto& pending_receiver : pending_receivers_) {
     authentication_receivers_.Add(this, std::move(pending_receiver));
   }
   pending_receivers_.clear();
+}
 
+void BraveAccountService::FinishInitialization(
+    OSCryptCallback encrypt_callback,
+    OSCryptCallback decrypt_callback) {
+  CHECK(encrypt_callback);
+  CHECK(decrypt_callback);
+
+  encrypt_callback_ = std::move(encrypt_callback);
+  decrypt_callback_ = std::move(decrypt_callback);
+
+  pref_verification_token_.Init(
+      prefs::kBraveAccountVerificationToken, pref_service_,
+      base::BindRepeating(&BraveAccountService::OnVerificationTokenChanged,
+                          base::Unretained(this)));
+
+  pref_authentication_token_.Init(
+      prefs::kBraveAccountAuthenticationToken, pref_service_,
+      base::BindRepeating(&BraveAccountService::OnAuthenticationTokenChanged,
+                          base::Unretained(this)));
   OnAuthenticationTokenChanged();
+
+  pref_email_address_.Init(
+      prefs::kBraveAccountEmailAddress, pref_service_,
+      base::BindRepeating(&BraveAccountService::OnEmailAddressChanged,
+                          base::Unretained(this)));
 }
 
 }  // namespace brave_account

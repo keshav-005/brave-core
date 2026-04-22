@@ -157,6 +157,9 @@ class BraveAccountService : public KeyedService, public mojom::Authentication {
 
   void OnEncryptorReady(os_crypt_async::Encryptor encryptor);
 
+  void FinishInitialization(OSCryptCallback encrypt_callback,
+                            OSCryptCallback decrypt_callback);
+
   std::string Encrypt(const std::string& plain_text) const;
 
   std::string Decrypt(const std::string& base64) const;
