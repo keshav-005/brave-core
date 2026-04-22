@@ -313,6 +313,8 @@ void BraveBrowserCommandController::InitBraveCommandState() {
 
   UpdateCommandEnabled(IDC_TOGGLE_VERTICAL_TABS, true);
   UpdateCommandEnabled(IDC_TOGGLE_VERTICAL_TABS_WINDOW_TITLE, true);
+  UpdateCommandEnabled(
+      IDC_TOGGLE_VERTICAL_TABS_HIDE_COMPLETELY_WHEN_COLLAPSED, true);
   UpdateCommandEnabled(IDC_TOGGLE_VERTICAL_TABS_EXPANDED, true);
 
 #if BUILDFLAG(ENABLE_BRAVE_NEWS)
@@ -652,6 +654,9 @@ bool BraveBrowserCommandController::ExecuteBraveCommandWithDisposition(
       break;
     case IDC_TOGGLE_VERTICAL_TABS_WINDOW_TITLE:
       brave::ToggleWindowTitleVisibilityForVerticalTabs(&*browser_);
+      break;
+    case IDC_TOGGLE_VERTICAL_TABS_HIDE_COMPLETELY_WHEN_COLLAPSED:
+      brave::ToggleVerticalTabsHiddenCompletelyWhenCollapsed(&*browser_);
       break;
     case IDC_TOGGLE_VERTICAL_TABS_EXPANDED:
       brave::ToggleVerticalTabStripExpanded(&*browser_);

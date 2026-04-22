@@ -391,6 +391,9 @@
   <message name="IDS_IDC_TOGGLE_VERTICAL_TABS_WINDOW_TITLE">
     Toggle vertical tabs window title
   </message>
+  <message name="IDS_IDC_TOGGLE_VERTICAL_TABS_HIDE_COMPLETELY_WHEN_COLLAPSED">
+    Toggle vertical tabs completely hidden when collapsed
+  </message>
   <message name="IDS_IDC_CONFIGURE_BRAVE_NEWS">
     Configure Brave News
   </message>

@@ -410,6 +410,13 @@ void ToggleVerticalTabStrip(Browser* browser) {
                     !was_using_vertical_tab_strip);
 }
 
+void ToggleVerticalTabsHiddenCompletelyWhenCollapsed(Browser* browser) {
+  auto* prefs = browser->profile()->GetOriginalProfile()->GetPrefs();
+  prefs->SetBoolean(
+      brave_tabs::kVerticalTabsHideCompletelyWhenCollapsed,
+      !prefs->GetBoolean(brave_tabs::kVerticalTabsHideCompletelyWhenCollapsed));
+}
+
 void ToggleVerticalTabStripFloatingMode(Browser* browser) {
   auto* prefs = browser->profile()->GetOriginalProfile()->GetPrefs();
   prefs->SetBoolean(

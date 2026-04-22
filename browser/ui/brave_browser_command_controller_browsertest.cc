@@ -14,6 +14,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/ui/browser_commands.h"
+#include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/views/tabs/vertical_tab_utils.h"
 #include "brave/components/ai_chat/core/common/buildflags/buildflags.h"
 #include "brave/components/brave_account/features.h"
@@ -551,6 +552,28 @@ IN_PROC_BROWSER_TEST_F(BraveBrowserCommandControllerTest,
   // Toggle back
   command_controller->ExecuteCommand(IDC_TOGGLE_VERTICAL_TABS);
   ASSERT_FALSE(tabs::utils::ShouldShowBraveVerticalTabs(browser()));
+}
+
+IN_PROC_BROWSER_TEST_F(
+    BraveBrowserCommandControllerTest,
+    BraveCommandsToggleVerticalTabsHideCompletelyWhenCollapsed) {
+  auto* command_controller = browser()->command_controller();
+  auto* prefs = browser()->profile()->GetOriginalProfile()->GetPrefs();
+
+  EXPECT_TRUE(command_controller->IsCommandEnabled(
+      IDC_TOGGLE_VERTICAL_TABS_HIDE_COMPLETELY_WHEN_COLLAPSED));
+  ASSERT_FALSE(
+      prefs->GetBoolean(brave_tabs::kVerticalTabsHideCompletelyWhenCollapsed));
+
+  command_controller->ExecuteCommand(
+      IDC_TOGGLE_VERTICAL_TABS_HIDE_COMPLETELY_WHEN_COLLAPSED);
+  ASSERT_TRUE(
+      prefs->GetBoolean(brave_tabs::kVerticalTabsHideCompletelyWhenCollapsed));
+
+  command_controller->ExecuteCommand(
+      IDC_TOGGLE_VERTICAL_TABS_HIDE_COMPLETELY_WHEN_COLLAPSED);
+  ASSERT_FALSE(
+      prefs->GetBoolean(brave_tabs::kVerticalTabsHideCompletelyWhenCollapsed));
 }
 
 #if BUILDFLAG(IS_MAC)
