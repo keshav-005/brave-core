@@ -27,7 +27,6 @@
 #include "brave/components/brave_account/endpoints/verify_delete.h"
 #include "brave/components/brave_account/pref_names.h"
 #include "components/os_crypt/async/browser/os_crypt_async.h"
-#include "components/os_crypt/async/common/encryptor.h"
 #include "components/prefs/pref_service.h"
 #include "net/http/http_request_headers.h"
 #include "net/http/http_status_code.h"
