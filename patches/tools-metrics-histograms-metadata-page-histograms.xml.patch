@@ -1,8 +1,8 @@
 diff --git a/tools/metrics/histograms/metadata/page/histograms.xml b/tools/metrics/histograms/metadata/page/histograms.xml
-index 0986b80134e22a0185b333b97b4de1568e0da082..2054e31e3ea0eabd4f4e313c912a3dbc68ac4fa0 100644
+index 7d6c933bbf286d295a034ff8d485d6c66b11652e..dcda54241c9d2d4a764018a909d01fc62aa99cf0 100644
 --- a/tools/metrics/histograms/metadata/page/histograms.xml
 +++ b/tools/metrics/histograms/metadata/page/histograms.xml
-@@ -557,6 +557,18 @@ chromium-metrics-reviews@google.com.
+@@ -562,6 +562,18 @@ chromium-metrics-reviews@google.com.
    <variant name=".TabSearch"/>
    <variant name=".TabsFromOtherDevicesSidePanel"/>
    <variant name=".UserEducation"/>

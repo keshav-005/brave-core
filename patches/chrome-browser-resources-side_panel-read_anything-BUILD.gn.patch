@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/resources/side_panel/read_anything/BUILD.gn b/chrome/browser/resources/side_panel/read_anything/BUILD.gn
-index 470d1251b9792016a54038a67276467a9b551243..a541b3bfe71fa17a315db743d6b4d62b6a697a72 100644
+index d8e886ee2aefc5e19010b0086e3b713c56b73f4f..ae5348d486619aa7ff3116f76b633852bb4773ad 100644
 --- a/chrome/browser/resources/side_panel/read_anything/BUILD.gn
 +++ b/chrome/browser/resources/side_panel/read_anything/BUILD.gn
-@@ -112,7 +112,7 @@ build_webui("build") {
+@@ -117,7 +117,7 @@ build_webui("build") {
              target_gen_dir) ]
  
    webui_context_type = "untrusted"

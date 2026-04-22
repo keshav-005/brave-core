@@ -1,8 +1,8 @@
 diff --git a/ui/base/BUILD.gn b/ui/base/BUILD.gn
-index e4b9053c9333598ec0347ec84a4d898d8eedca6a..4f5d10ba7f89c1d619bad35d9f64c50d1074a543 100644
+index de7a87a6e4540b38cd5c60817f68332be45b87b8..88ab6480aa051c7d8c1e68835e07d19dbf1e5311 100644
 --- a/ui/base/BUILD.gn
 +++ b/ui/base/BUILD.gn
-@@ -502,6 +502,7 @@ component("base") {
+@@ -509,6 +509,7 @@ component("base") {
      "//ui/webui/resources:resources_grit",
      "//url",
    ]

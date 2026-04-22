@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
-index 1d25571ff5ef64abacf9cd8c7ce11e2452dff7ba..d5a05931ae1df869b37b4531aaf2a366a0dea845 100644
+index 248449e14d30f29e11629e39104da7b075fd1680..b2ced230d0b5c6e38553795645882d4df65c3948 100644
 --- a/chrome/browser/BUILD.gn
 +++ b/chrome/browser/BUILD.gn
-@@ -2005,6 +2005,7 @@ static_library("browser") {
+@@ -1758,6 +1758,7 @@ static_library("browser") {
      "//chrome/browser/page_load_metrics:impl",
      "//chrome/browser/ui/webauthn:impl",
    ]
@@ -10,7 +10,7 @@ index 1d25571ff5ef64abacf9cd8c7ce11e2452dff7ba..d5a05931ae1df869b37b4531aaf2a366
  
    if (!is_android) {
      deps += [
-@@ -6382,6 +6383,7 @@ group("browser_public_dependencies") {
+@@ -5511,6 +5512,7 @@ group("browser_public_dependencies") {
        "//components/offline_pages/core/background:background_offliner",
      ]
    }

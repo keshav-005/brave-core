@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/extensions/BUILD.gn b/chrome/browser/extensions/BUILD.gn
-index 43fd1559eee7603d65d75dd70fd68971c9c2fa15..4aca139b17b5f184581f4e8a10dc5725e2b9e236 100644
+index 59ec70513f0a78cbe368dc37a51e1a1d9915695a..41e56a0a821c47e03c0b84f3b6b3ada99380be35 100644
 --- a/chrome/browser/extensions/BUILD.gn
 +++ b/chrome/browser/extensions/BUILD.gn
-@@ -1539,6 +1539,7 @@ source_set("extensions") {
+@@ -1556,6 +1556,7 @@ source_set("extensions") {
        "api/tabs/app_window_helper.h",
      ]
    }

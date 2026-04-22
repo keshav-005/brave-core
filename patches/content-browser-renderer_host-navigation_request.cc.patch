@@ -1,5 +1,5 @@
 diff --git a/content/browser/renderer_host/navigation_request.cc b/content/browser/renderer_host/navigation_request.cc
-index e321b9acde92b212dd9591a2e72868a2ad64406b..c23ef0b7d4cd253a2e05ab2e711018470b8635b6 100644
+index deeef4a1976d8837aadd4e3fe39fb081dd3c3723..7bedb225f2478e7fb4d6a5ac1b4bb407a4e7165a 100644
 --- a/content/browser/renderer_host/navigation_request.cc
 +++ b/content/browser/renderer_host/navigation_request.cc
 @@ -3811,6 +3811,7 @@ void NavigationRequest::OnRequestRedirected(

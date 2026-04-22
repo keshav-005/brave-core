@@ -1,8 +1,8 @@
 diff --git a/components/omnibox/browser/autocomplete_controller.cc b/components/omnibox/browser/autocomplete_controller.cc
-index 6aae97264f35e4b89a363a7721e4e417c80ae0d6..9b680409c604b33a670ec71b4892bcac7bb74fab 100644
+index 1a4b5e1c055223b5b81b8f38bf07c1ed980d8149..6d44d2253b5d9c1e20984dc16aabd39dd7cb478f 100644
 --- a/components/omnibox/browser/autocomplete_controller.cc
 +++ b/components/omnibox/browser/autocomplete_controller.cc
-@@ -1266,6 +1266,7 @@ void AutocompleteController::InitializeAsyncProviders(int provider_types) {
+@@ -1300,6 +1300,7 @@ void AutocompleteController::InitializeAsyncProviders(int provider_types) {
          base::MakeRefCounted<SearchProvider>(provider_client_.get(), this);
      search_provider_ = search_provider.get();
      providers_.push_back(std::move(search_provider));
@@ -10,7 +10,7 @@ index 6aae97264f35e4b89a363a7721e4e417c80ae0d6..9b680409c604b33a670ec71b4892bcac
    }
    // Providers run in the order they're added.  Add `HistoryURLProvider` after
    // `SearchProvider` because:
-@@ -1538,6 +1539,7 @@ void AutocompleteController::UpdateResult(UpdateType update_type,
+@@ -1572,6 +1573,7 @@ void AutocompleteController::UpdateResult(UpdateType update_type,
      StartStopTimer();
    }
  

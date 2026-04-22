@@ -1,8 +1,8 @@
 diff --git a/chrome/test/BUILD.gn b/chrome/test/BUILD.gn
-index cf5a56ee6eeeba1b7060e558874612c44f564560..bcf1ac89f6e1988284287676c745a44e0d3bfaf4 100644
+index a989e91093fd233d2cce16ab61095fcfe3e29ea3..c41bb0b257ab196ec753c761dbf9f1b3c537bdb2 100644
 --- a/chrome/test/BUILD.gn
 +++ b/chrome/test/BUILD.gn
-@@ -719,6 +719,7 @@ static_library("test_support") {
+@@ -740,6 +740,7 @@ static_library("test_support") {
      "//ui/gl",
    ]
  

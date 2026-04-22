@@ -1,8 +1,8 @@
 diff --git a/chrome/test/data/webui/settings/BUILD.gn b/chrome/test/data/webui/settings/BUILD.gn
-index aea46ad6a4e92f0034faa7978e3aad0b20a38c9f..06998cc4730b89101783ec9ecd54e99d93bdf1f4 100644
+index 86660d5c08103d01d433a4a1673a0bcf03cb23f0..02d0bc36ca720fdc8afb8689be45afbafc8f407b 100644
 --- a/chrome/test/data/webui/settings/BUILD.gn
 +++ b/chrome/test/data/webui/settings/BUILD.gn
-@@ -298,6 +298,7 @@ build_webui_tests("build") {
+@@ -301,6 +301,7 @@ build_webui_tests("build") {
      ts_definitions +=
          [ "//tools/typescript/definitions/quick_unlock_private.d.ts" ]
    }

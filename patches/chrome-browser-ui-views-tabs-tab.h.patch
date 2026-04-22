@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/views/tabs/tab.h b/chrome/browser/ui/views/tabs/tab.h
-index 03d0f23eaa0ebda01f756eb4056b73ed42d1e3c1..cd0f89e65bf6c0dd033a1c035072431e4808beec 100644
+index 3f0d0e71bb3c6ae16323247121b601cb68d27902..24a4cd0ead54daa2f4eec7561195aeecff4f0ef2 100644
 --- a/chrome/browser/ui/views/tabs/tab.h
 +++ b/chrome/browser/ui/views/tabs/tab.h
-@@ -310,7 +310,7 @@ class Tab : public gfx::AnimationDelegate,
+@@ -311,7 +311,7 @@ class Tab : public gfx::AnimationDelegate,
  
    // Whether we are showing the close button. It is cached so that we can
    // detect when it changes and layout appropriately.

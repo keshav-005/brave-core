@@ -1,8 +1,8 @@
 diff --git a/content/browser/BUILD.gn b/content/browser/BUILD.gn
-index 41634a9509f07b5dccdcb1061a5a3f2e40ba5b25..3de715193a0cf98214bf5d4f30a2306886d37e81 100644
+index 23ad75f1979f34434b4445167fc9ebf6736b9f01..5a6546f859eca2d0ace13beb40178b1d9ed7b72b 100644
 --- a/content/browser/BUILD.gn
 +++ b/content/browser/BUILD.gn
-@@ -3769,6 +3769,7 @@ source_set("browser") {
+@@ -3782,6 +3782,7 @@ source_set("browser") {
    if (is_chromeos) {
      deps += [ "//ash/constants" ]
    }

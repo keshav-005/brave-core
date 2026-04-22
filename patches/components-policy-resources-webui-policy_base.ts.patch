@@ -1,8 +1,8 @@
 diff --git a/components/policy/resources/webui/policy_base.ts b/components/policy/resources/webui/policy_base.ts
-index 6769c9b0c906a99ed3397b885e24206899facb65..090deaf190167cc2496b14799372a5b59a07fb6d 100644
+index 366c69bf4c16c5e4eb360c5f70c11709d9e6a3ec..ca88a5eb5c4421020f1e5f94d429a583b519ce41 100644
 --- a/components/policy/resources/webui/policy_base.ts
 +++ b/components/policy/resources/webui/policy_base.ts
-@@ -215,7 +215,7 @@ export class Page {
+@@ -218,7 +218,7 @@ export class Page {
                        policyNames['precedence']?.policyNames,
                      ].includes(knownPolicyNames) &&
                              knownPolicyNamesSet.has(name) ?

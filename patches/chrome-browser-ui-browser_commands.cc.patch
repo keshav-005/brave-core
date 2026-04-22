@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/browser_commands.cc b/chrome/browser/ui/browser_commands.cc
-index 9d0044a8f05e9faadfeeee32cc9e7336a5d446a4..da7195bf031b30f21d02d021654955d0f7db4d1d 100644
+index 2ffcc7bff6d75a45f13e2dd51b04d4c0998465bd..e1a79386d32e5a02046f6207ca5ebebe5cd2ae3e 100644
 --- a/chrome/browser/ui/browser_commands.cc
 +++ b/chrome/browser/ui/browser_commands.cc
-@@ -1200,6 +1200,7 @@ void CloseTab(BrowserWindowInterface* browser) {
+@@ -1234,6 +1234,7 @@ void CloseTab(BrowserWindowInterface* browser) {
    }
  
    ToastController* toast_controller = browser->GetFeatures().toast_controller();

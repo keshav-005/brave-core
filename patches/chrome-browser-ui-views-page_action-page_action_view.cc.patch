@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/views/page_action/page_action_view.cc b/chrome/browser/ui/views/page_action/page_action_view.cc
-index d04fe827e1c8448d223c44ae8cb13287a787c1ac..9d0524bd6e815ae3cb700829a505bd412084bc05 100644
+index 178ed09f8811d96edbff521d272d0844a2328e6b..e7d36d9d554155929dfe213cc7fe7fa77493a256 100644
 --- a/chrome/browser/ui/views/page_action/page_action_view.cc
 +++ b/chrome/browser/ui/views/page_action/page_action_view.cc
-@@ -135,7 +135,7 @@ void PageActionView::OnPageActionModelChanged(
+@@ -141,7 +141,7 @@ void PageActionView::OnPageActionModelChanged(
    if (!model.GetVisible()) {
      ResetSlideAnimation(/*show=*/false);
      NotifyIsChipShowingChange();

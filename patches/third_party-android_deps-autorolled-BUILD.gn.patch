@@ -1,5 +1,5 @@
 diff --git a/third_party/android_deps/autorolled/BUILD.gn b/third_party/android_deps/autorolled/BUILD.gn
-index 2e86bb85584bdac0820b6ad29a392f62c8ad6373..44e0fc35c730d772d3dbb2327ec71995d9a979a9 100644
+index 669b5d50c312be0e6f0818c2b6c8473cf5beff60..3475972f2bf91c0ce36020457d5faa902ef17cd7 100644
 --- a/third_party/android_deps/autorolled/BUILD.gn
 +++ b/third_party/android_deps/autorolled/BUILD.gn
 @@ -1095,6 +1095,7 @@ template("define_autorolled_targets") {

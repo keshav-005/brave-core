@@ -1,5 +1,5 @@
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
-index 334ad839200c18a197590dc6cfec5985460b538c..c1b96c2f596afe6bfe20f315a54c74a61a1813b0 100644
+index d6e0e26fa797879ac65e4d326211dbce41de9e78..747f139361fc15887c86bc1392ad37c5fb301a94 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
 @@ -675,7 +675,7 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
@@ -11,7 +11,7 @@ index 334ad839200c18a197590dc6cfec5985460b538c..c1b96c2f596afe6bfe20f315a54c74a6
                              this,
                              mBottomContainer,
                              getWindowAndroid(),
-@@ -3120,6 +3120,7 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
+@@ -3127,6 +3127,7 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
       */
      public void onExitVr() {}
  
